@@ -19,20 +19,6 @@
       },
       "files": {},
       "version": 1
-    },
-    "repoGovernance_mathflashRigorRules_claudeLoadsAgents_buildOutputCommitRefuse_fleetSeed_01": {
-      "blocks": {
-        "AGENTS.md": {
-          "repoGovernance_mathflashRigorRules_claudeLoadsAgents_buildOutputCommitRefuse_fleetSeed_01": "99b2a4060cffcc0bc3abcc6cc169a12b5a6f8ecab71d6453b638817603476f3c"
-        },
-        "CLAUDE.md": {
-          "claudeMd_agentsImport_rulesLoad_seedOp_insert_01": "fb67048bff2f3e5054e1948131063d585f613390e03415e1b240330bdff673a9"
-        }
-      },
-      "files": {
-        "scripts/guards/repoHygiene_stagedBuildOutput_oversizeFile_commitRefuse_guard_01.py": "b1188bce7328b427945d55c7fca1d08c45d62deba329c4eba4d28b866a9bb612"
-      },
-      "version": 2
     }
   }
 }
