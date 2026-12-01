@@ -19,3 +19,9 @@ secrets/
 
 *.swp
 *.tmp
+*.app/
+**/__pycache__/
+*.pyc
+**/xcuserdata/
+**/.DS_Store
+*.xcresult/
