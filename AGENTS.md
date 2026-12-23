@@ -95,7 +95,7 @@ Owner direction: measure the slowest ship steps and take them on without breakin
 
 The owner's tool list, pasted many times since 2026-10-28: "CLI-integration, SwiftSyntax, AST, CST, joins, Tree-Sitter, Indexing, CodeGraph, look beyond superficial level—also use FCG, Stack Graph, MDG, HCT, Tuist, Tree-Sitter, Swiftc, Repograph, BetterTouchTool, Hammerspoon, Karabiner-Elements, SwiftBar, yabai, skhd-compatible skhd-zig". The tools are on this Mac, except an outside Stack Graph provider (see below). Use them in this repo. Do not make the owner paste the list again.
 
-- **Read the number before you decide (owner, 2026-12-23: "add metrics and stats so agents stop making stupid decisions").** Put the number in your report. No number: write `unmeasured`, never a guess.
+- **Read the number before you decide (owner, 2026-12-23: "make sure you add metrics and stats so agents stop making stupid decisions").** Put the number in your report. No number: write `unmeasured`, never a guess.
   - Machine load, before any build, index or big search: `~/.agent-cache/bin/agent-cache-machine-route status`. Overloaded: do work that needs no build.
   - Index health, before trusting a lookup: `env PYTHONPATH=/Users/michaeltran/AntiGravity/agent-cache/src /opt/homebrew/bin/python3 -m agent_cache.codegraph_health --all` (`ok` or `FAIL` with the reason). `--all` lists only checkouts that have a `.codegraph/`; `--repo <checkout>` answers for one and says `no_index`. File, node and edge counts: `codegraph status <repo>`.
   - Blast radius, before an edit: `codegraph explore -p <repo> "<symbol>"` (MCP `codegraph_explore`) lists the callers of each symbol and whether a test covers it.
@@ -112,3 +112,16 @@ The owner's tool list, pasted many times since 2026-10-28: "CLI-integration, Swi
 - **Graph output is a lead, not proof.** Confirm the declaration and call site in source, then run the focused check.
 - Canonical owner: agent-cache `docs/governance/fleet_modules/fleet_seed_structural_code_intel_cursor_safe_automation_measure_first_01.md`; propagation: agent-cache `scripts/agentCacheSync_rustMoveover_pythonFallback_fleetSeed_propagate_01.py` (marker-bounded, idempotent). Change the seed there, not in repo copies.
 <!-- AGENT-CACHE-SEED:fleetSeed_structuralCodeIntel_cursorSafeAutomation_measureFirst_01:structuralCodeIntel_seedOp_insert_01:END -->
+
+<!-- AGENT-CACHE-SEED:fleetSeed_fleetOrder_hubOnlyMcp_enMasse_01:fleetOrder_seedOp_insert_01:BEGIN -->
+## Fleet orders en masse + hub-only MCP (fleet seed `fleetSeed_fleetOrder_hubOnlyMcp_enMasse_01`, owner 2026-12-23)
+
+Owner rule: give a fleet order once, to one lead agent, in plain words. The lead registers ONE fleet goal; every host lane implements it in its own worktree. One owner per fact — the change lives in exactly one place and every lane consumes it by sync, seed, or import; never thirty-seven variants.
+
+- **Fan-out is mechanical:** lead registers one fleet goal via AgentTimer; live sessions on every harness pick it up through the hook; each lane implements, runs its cheap tests, and commits on its own branch; landings serialize through the tower queue. The owner never repeats the order per session.
+- **Report numbers:** per lane — commit, tests, and process/load counts before and after. No number: write `unmeasured`, never a guess.
+- **MCP is hub-only:** the shared hub (`127.0.0.1:2095`) owns exactly one backend per server type and multiplexes every session over HTTP. Never add a per-session stdio MCP server to any config (Claude, Codex, Gemini, Muse, or any harness); a new capability becomes a hub upstream or it does not get added.
+- **Zero-use servers are deleted from configs** (transcript counts are the evidence). Exception: Bitwarden stays available through the hub so agents can log in (owner direction, 2026-12-23).
+- **Cull protocol:** kill by exact PID only, parent and command re-verified inline immediately before the signal; TERM first, KILL only re-verified survivors; hub backends are untouchable; coordinate tree kills with peer sessions; recount and report after.
+- Canonical owner: agent-cache `docs/governance/fleet_modules/fleet_seed_fleet_order_hub_only_mcp_01.md`; propagation: agent-cache `scripts/agentCacheSync_rustMoveover_pythonFallback_fleetSeed_propagate_01.py` (marker-bounded, idempotent). Change the seed there, not in repo copies.
+<!-- AGENT-CACHE-SEED:fleetSeed_fleetOrder_hubOnlyMcp_enMasse_01:fleetOrder_seedOp_insert_01:END -->
