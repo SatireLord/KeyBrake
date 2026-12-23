@@ -29,3 +29,26 @@ Owner direction: measure the slowest ship steps and take them on without breakin
 - Guard verdicts identical before/after (known-good passes, known-bad refused, same lines) with before/after seconds recorded. No GitHub Actions minutes; hostless/typecheck queue discipline unchanged.
 - Canonical owner: agent-cache `docs/agents/guides/fleetCommitHook_parallelGuardJobs_cheapChecksFirst_shipOrder_guide_01.md` (seed owner `docs/governance/fleet_modules/fleet_seed_commit_hook_parallel_guard_jobs_cheap_checks_first_01.md`); propagation: agent-cache `scripts/agentCacheSync_rustMoveover_pythonFallback_fleetSeed_propagate_01.py` (marker-bounded, idempotent). Change the seed there, not in repo copies.
 <!-- AGENT-CACHE-SEED:fleetSeed_commitHookParallelJobs_cheapChecksFirst_shipOrder_01:commitHookParallelJobs_seedOp_insert_01:END -->
+
+<!-- AGENT-CACHE-SEED:fleetSeed_structuralCodeIntel_cursorSafeAutomation_measureFirst_01:structuralCodeIntel_seedOp_insert_01:BEGIN -->
+## Structural code tools, cursor-safe Mac automation, numbers before decisions (fleet seed `fleetSeed_structuralCodeIntel_cursorSafeAutomation_measureFirst_01`, owner 2026-10-29 and 2026-12-23)
+
+The owner's tool list, pasted many times since 2026-10-28: "CLI-integration, SwiftSyntax, AST, CST, joins, Tree-Sitter, Indexing, CodeGraph, look beyond superficial level—also use FCG, Stack Graph, MDG, HCT, Tuist, Tree-Sitter, Swiftc, Repograph, BetterTouchTool, Hammerspoon, Karabiner-Elements, SwiftBar, yabai, skhd-compatible skhd-zig". They are installed on this Mac. Use them in this repo. Do not make the owner paste the list again.
+
+- **Read the number before you decide (owner, 2026-12-23: "add metrics and stats so agents stop making stupid decisions").** Put the number in your report. No number: write `unmeasured`, never a guess.
+  - Machine load, before any build, index or big search: `~/.agent-cache/bin/agent-cache-machine-route status`. Overloaded: do work that needs no build.
+  - Index health, before trusting a lookup: `env PYTHONPATH=/Users/michaeltran/AntiGravity/agent-cache/src /opt/homebrew/bin/python3 -m agent_cache.codegraph_health --all` (`ok`, `no_index`, or `FAIL` with hours stale). File, node and edge counts: `codegraph status <repo>`.
+  - Blast radius, before an edit: `codegraph explore -p <repo> "<symbol>"` (MCP `codegraph_explore`) lists the callers of each symbol and whether a test covers it.
+  - Tools present: MCP `mcp__agent-cache-kernel__inspect_integrations` with `repo_path`. Its `summary` counts available, unavailable and internal layers and names the missing ones.
+- **Structure first, grep last.** Find the owner, the callers and the module before you edit.
+  - CodeGraph (symbols, callers, call paths): `codegraph query -p <repo> "<name>"`. No `.codegraph/` here: say so, then use the layers below.
+  - AST, CST, FCG (call graph), MDG (module dependency), HCT (containment), Repograph, indexing, for any repo: MCP `mcp__agent-cache-kernel__build_structural_graphs` with `repo_path`. It can time out while the Mac is overloaded; check load first.
+  - Swift compiler facts without a build: `xcrun swiftc -parse <file>`. Concrete syntax and byte ranges: `tree-sitter parse <file>`. Target membership: the Tuist manifests (`Project.swift`, `Tuist/`).
+  - Stack Graph (name resolution): no outside provider is installed. Use CodeGraph, and in MB4 `MB4Notes-Swift/docs/graphrag/stack-graph-resolution-index.json`.
+  - MB4 deep joins: `python3 script/code_intel_sme.py look --symbol <ExactSymbol> --deep --json`.
+- **Drive Mac apps by command, never the pointer.** macOS XCUITest, CUA clicks and synthetic mouse events take the owner's cursor.
+  - Hammerspoon `hs -c '<lua>'` (accessibility actions), yabai `yabai -m query --windows` (windows), skhd (hotkeys; the skhd.zig build takes the same commands), Karabiner-Elements `karabiner_cli` (key profiles), BetterTouchTool (named triggers), SwiftBar (menu-bar scripts).
+  - Before calling an interaction impossible, look for a registered command, an accessibility identifier or an existing Hammerspoon or BetterTouchTool script. Extend that owner.
+- **Graph output is a lead, not proof.** Confirm the declaration and call site in source, then run the focused check.
+- Canonical owner: agent-cache `docs/governance/fleet_modules/fleet_seed_structural_code_intel_cursor_safe_automation_measure_first_01.md`; propagation: agent-cache `scripts/agentCacheSync_rustMoveover_pythonFallback_fleetSeed_propagate_01.py` (marker-bounded, idempotent). Change the seed there, not in repo copies.
+<!-- AGENT-CACHE-SEED:fleetSeed_structuralCodeIntel_cursorSafeAutomation_measureFirst_01:structuralCodeIntel_seedOp_insert_01:END -->
