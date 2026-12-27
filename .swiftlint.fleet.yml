@@ -1,0 +1,232 @@
+# Canonical non-cosmetic SwiftLint fleet configuration.
+# Zero cosmetic/style rules (line_length, identifier_name, trailing_whitespace, etc.).
+# Only correctness, crash, concurrency, performance, UIKit/Metal parity, and test-integrity AST/custom rules.
+excluded:
+  - ".build"
+  - ".swiftpm"
+  - "DerivedData"
+  - "build"
+  - "Packages"
+
+only_rules:
+  - force_cast
+  - force_try
+  - duplicate_enum_cases
+  - duplicated_key_in_dictionary_literal
+  - identical_operands
+  - unused_setter_value
+  - unowned_variable_capture
+  - discarded_notification_center_observer
+  - nsobject_prefer_isequal
+  - fatal_error_message
+  - weak_delegate
+  - class_delegate_protocol
+  - empty_count
+  - first_where
+  - contains_over_first_not_nil
+  - reduce_into
+  - duplicate_imports
+  - invalid_swiftlint_command
+  - empty_xctest_method
+  - xctfail_message
+  - unhandled_throwing_task
+  - incompatible_concurrency_annotation
+  - self_in_property_initialization
+  - duplicate_conditions
+  - private_unit_test
+  - invisible_character
+  - override_in_extension
+  - prohibited_super_call
+  - overridden_super_call
+  - dynamic_inline
+  - ns_number_init_as_function_reference
+  - blanket_disable_command
+  - unavailable_condition
+  - notification_center_detachment
+  - discouraged_direct_init
+  - compiler_protocol_init
+  - valid_ibinspectable
+  - void_function_in_ternary
+  - no_fallthrough_only
+  - legacy_hashing
+  - legacy_random
+  - non_optional_string_data_conversion
+  - contains_over_filter_count
+  - contains_over_filter_is_empty
+  - contains_over_range_nil_comparison
+  - empty_string
+  - last_where
+  - sorted_first_last
+  - reduce_boolean
+  - flatmap_over_map_reduce
+  - private_swiftui_state
+  - balanced_xctest_lifecycle
+  - raw_value_for_camel_cased_codable_enum
+  - block_based_kvo
+  - superfluous_disable_command
+  - optional_data_string_conversion
+  - async_without_await
+  - implicitly_unwrapped_optional
+  - unused_closure_parameter
+  - unused_control_flow_label
+  - unused_enumerated
+  - custom_rules
+
+force_cast: error
+empty_xctest_method: error
+duplicate_conditions: error
+private_unit_test: error
+blanket_disable_command: error
+self_in_property_initialization: error
+unhandled_throwing_task: error
+incompatible_concurrency_annotation: warning
+override_in_extension: error
+prohibited_super_call: error
+invisible_character: error
+ns_number_init_as_function_reference: error
+dynamic_inline: error
+unavailable_condition: error
+discouraged_direct_init: error
+notification_center_detachment: error
+overridden_super_call: error
+private_swiftui_state: error
+balanced_xctest_lifecycle: error
+raw_value_for_camel_cased_codable_enum: error
+block_based_kvo: error
+
+custom_rules:
+  unchecked_sqlite_begin_immediate:
+    name: "Unchecked SQLite BEGIN / COMMIT"
+    regex: '^\s*sqlite3_exec\s*\([^)]*"(?:BEGIN(?:\s+(?:DEFERRED|IMMEDIATE|EXCLUSIVE))?|COMMIT);?"'
+    excluded_match_kinds:
+      - comment
+      - doccomment
+    message: "Capture and check sqlite3_exec(\"BEGIN ...\" / \"COMMIT;\") return code == SQLITE_OK."
+    severity: error
+
+  unchecked_sendable_or_nonisolated_unsafe:
+    name: "Unchecked Sendable / nonisolated(unsafe)"
+    regex: '@unchecked\s+Sendable|\bnonisolated\s*\(\s*unsafe\s*\)'
+    excluded_match_kinds:
+      - comment
+      - doccomment
+    message: "Use Mutex, actor, or Sendable snapshots instead of @unchecked Sendable or nonisolated(unsafe)."
+    severity: error
+
+  source_grep_test_theater:
+    name: "Source-Grep Test Theater"
+    included: "Tests/"
+    regex: '^(?![^\n]*source-grep-test-ok:[ \t]*\S)[^\n]*String\s*\((?:\s|//[^\n]*)*contentsOf(?:File)?\s*:[^)]*?\.swift'
+    excluded_match_kinds:
+      - comment
+      - doccomment
+    message: "Execute real production code paths in memory instead of grepping .swift source files."
+    severity: error
+
+  shape_layer_default_black_fill:
+    name: "Stroke CAShapeLayer Without Explicit FillColor"
+    regex: '\b(?:let|var)\s+(?!\w*[Mm]ask\w*\s*=)(\w+)\s*=\s*CAShapeLayer\s*\(\s*\)(?![\s\S]*?\b\1\.fillColor\s*=)(?=[\s\S]*?\b\1\.strokeColor\s*=)'
+    excluded_match_kinds:
+      - comment
+      - doccomment
+    message: "Set fillColor (nil or .clear for stroke-only borders) on every stroke CAShapeLayer; Core Animation defaults to opaque black fill."
+    severity: error
+
+  mtk_texture_loader_nil_options:
+    name: "MTKTextureLoader Without SRGB False"
+    regex: 'newTexture\s*\(\s*cgImage:[^)]*options:\s*nil'
+    excluded_match_kinds:
+      - comment
+      - doccomment
+    message: "Pass options: [.SRGB: false] to MTKTextureLoader.newTexture(cgImage:) for .bgra8Unorm surfaces."
+    severity: error
+
+  dictionary_unique_keys_trap_appwide:
+    name: "Dictionary(uniqueKeysWithValues:) Duplicate-Key Trap"
+    regex: 'uniqueKeysWithValues:'
+    excluded_match_kinds:
+      - comment
+      - doccomment
+    message: "Dictionary(uniqueKeysWithValues:) traps on duplicate keys; use uniquingKeysWith: { first, _ in first }."
+    severity: error
+
+  force_first_last_unwrap:
+    name: "Force-Unwrapped first!/last!"
+    regex: '\.(?:first|last)(?:\s*\([^)]*\))?!'
+    excluded_match_kinds:
+      - comment
+      - doccomment
+    message: "Never force-unwrap first!/last!; bind with if-let/guard or fall back with ??."
+    severity: error
+
+  frame_read_of_transformed_view:
+    name: "Frame Read Of Transformed View"
+    regex: '\.(?:layer\.)?transform\s*=[\s\S]{0,1500}?\.frame\.(?:midX|midY|minX|minY|maxX|maxY|width|height|origin|size)\b'
+    excluded_match_kinds:
+      - comment
+      - doccomment
+    message: "Never read .frame geometry of a view after setting its transform; read .center or .bounds."
+    severity: error
+
+  legacy_attributed_title_in_button_config:
+    name: "Legacy setAttributedTitle Inside Button Configuration Update"
+    regex: '(?:configurationUpdateHandler\s*=|override\s+func\s+updateConfiguration\s*\(\s*\))[\s\S]{0,2500}?setAttributedTitle\s*\('
+    excluded_match_kinds:
+      - comment
+      - doccomment
+    message: "Never call legacy setAttributedTitle(_:for:) inside configurationUpdateHandler or updateConfiguration(); set configuration.attributedTitle instead."
+    severity: error
+
+  didset_needs_update_properties_without_layout:
+    name: "State didSet Calls setNeedsUpdateProperties Without setNeedsLayout"
+    regex: 'didSet\s*\{\s*setNeedsUpdateProperties\(\s*\)\s*\}'
+    excluded_match_kinds:
+      - comment
+      - doccomment
+    message: "Pair setNeedsLayout() with setNeedsUpdateProperties() so UIKit state changes flush on tap instead of freezing."
+    severity: error
+
+  bare_avplayer_seek_zero_without_pause:
+    name: "Bare AVPlayer seek(to: .zero) Rewind Without Pause/Completion"
+    regex: 'seek\(to:\s*\.zero\)\s*\n\s+\}'
+    excluded_match_kinds:
+      - comment
+      - doccomment
+    message: "Pause and re-decide play inside the seek completion handler instead of calling bare seek(to: .zero) while playing."
+    severity: error
+
+  reflection_string_describing_in_text:
+    name: "Reflection String(describing:) in Text"
+    regex: '^(?![^\n]*reflection-copy-ok:[ \t]*\S)[^\n]*Text\s*\(\s*String\s*\(\s*describing\s*:'
+    excluded_match_kinds:
+      - comment
+      - doccomment
+    message: "Never render String(describing:) inside user-facing Text(...)."
+    severity: error
+
+  nonexistent_waveform_badge_sparkles_symbol:
+    name: "Nonexistent waveform.badge.sparkles SF Symbol"
+    regex: '"waveform\.badge\.sparkles"'
+    excluded_match_kinds:
+      - comment
+      - doccomment
+    message: "\"waveform.badge.sparkles\" does not exist in SF Symbols and renders blank; use a real symbol (e.g. bell.badge.fill)."
+    severity: error
+
+  nonexistent_ribbon_symbol_name:
+    name: "Nonexistent ribbon SF Symbol Name"
+    regex: 'symbolName:\s*"ribbon"'
+    excluded_match_kinds:
+      - comment
+      - doccomment
+    message: "symbolName \"ribbon\" does not exist in SF Symbols on iOS and renders blank; use medal.fill."
+    severity: error
+
+  scrollview_framelayoutguide_leading_appwide:
+    name: "ScrollView Content Pinned To frameLayoutGuide Leading"
+    regex: 'leadingAnchor\.constraint\(equalTo:[^\n]*frameLayoutGuide\.leadingAnchor'
+    excluded_match_kinds:
+      - comment
+      - doccomment
+    message: "Pin scroll content leading/trailing to contentLayoutGuide and widthAnchor to frameLayoutGuide.widthAnchor."
+    severity: warning
