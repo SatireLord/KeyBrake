@@ -230,3 +230,23 @@ custom_rules:
       - doccomment
     message: "Pin scroll content leading/trailing to contentLayoutGuide and widthAnchor to frameLayoutGuide.widthAnchor."
     severity: warning
+
+  no_silent_xctskip_on_degraded_fixture:
+    name: "Silent XCTSkip On DEGRADED Or Missing Fixture"
+    included: "Tests/"
+    regex: 'XCTSkip\s*\([^\n]*(?:DEGRADED|not bundled|missing[^\n]*json|fixture)'
+    excluded_match_kinds:
+      - comment
+      - doccomment
+    message: "Do not XCTSkip on DEGRADED or missing bundled fixtures; fail loudly so broken test hosts cannot pass as skipped."
+    severity: warning
+
+  no_console_print_degraded_in_app:
+    name: "Console print() Of DEGRADED In App Source"
+    excluded: "Tests/"
+    regex: '\bprint\s*\([^\n]*DEGRADED'
+    excluded_match_kinds:
+      - comment
+      - doccomment
+    message: "Route DEGRADED diagnostics through structured OSLog or telemetry aggregation instead of raw print() stdout calls."
+    severity: warning
