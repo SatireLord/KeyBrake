@@ -14,11 +14,11 @@
     "agent-work-rules": {
       "blocks": {
         "AGENTS.md": {
-          "agent-work-rules": "b117d7a2449f6b5a257709d86b926414b141ae7a7377ae9d5375ed5c68864b61"
+          "agent-work-rules": "6f51b39860c400f2cfc57729eb72b987dc89d69baaf4c5a2d3cb721a09bfb90c"
         }
       },
       "files": {},
-      "version": 1
+      "version": 3
     }
   }
 }
